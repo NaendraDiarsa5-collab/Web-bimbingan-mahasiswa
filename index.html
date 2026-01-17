@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sistem Bimbingan Akademik AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dac50f, #114dd7);
+    color: #fff;
+}
+
+header {
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #ffffff;
+    color: #333;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #1e3c72;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 20px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #1e3c72;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16305a;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #f0f4ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sistem Bimbingan Akademik Berbasis AI</h1>
+    <p>Prediksi & Rekomendasi Akademik Mahasiswa</p>
+</header>
+
+<div class="container">
+    <h2>Input Data Mahasiswa</h2>
+
+    <label>NIM</label>
+    <input type="text" id="nim">
+
+    <label>Nama Mahasiswa</label>
+    <input type="text" id="nama">
+
+    <label>IPK</label>
+    <input type="number" step="0.01" id="ipk">
+
+    <label>Jumlah SKS</label>
+    <input type="number" id="sks">
+
+    <button onclick="prediksi()">Prediksi Akademik</button>
+
+    <div class="result" id="hasil"></div>
+</div>
+
+<script>
+function prediksi() {
+    let ipk = document.getElementById("ipk").value;
+    let sks = document.getElementById("sks").value;
+    let hasil = "";
+
+    if (ipk < 2.75 || sks < 20) {
+        hasil = "<b>Status:</b> Berisiko<br><b>Rekomendasi:</b> Bimbingan intensif & evaluasi mata kuliah";
+    } else {
+        hasil = "<b>Status:</b> Aman<br><b>Rekomendasi:</b> Pertahankan prestasi akademik";
+    }
+
+    document.getElementById("hasil").innerHTML = hasil;
+}
+</script>
+
+</body>
+</html>
